@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabricio Ricapa — Ciberseguridad · Flutter · Cuántica</title>
+<meta name="description" content="Portafolio de Fabricio Ricapa (Utechie): estudiante de Ciberseguridad en UTEC, Flutter developer y ganador del IBM Quantum Hackathon 2026.">
+<meta name="theme-color" content="#06070a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2306070a'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23c4ff3a' text-anchor='middle'>FR</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<a class="skip" href="#perfil">Saltar al contenido</a>
+
+<!-- BOOT -->
+<div class="boot" id="boot" aria-hidden="true">
+  <pre class="boot__log" id="bootLog"></pre>
+  <div class="boot__bar"><span id="bootBar"></span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" data-scramble>FR<span>_</span></a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#perfil"><i>01</i><span data-scramble>Perfil</span></a>
+    <a href="#qnino"><i>02</i><span data-scramble>Q-Niño</span></a>
+    <a href="#proyectos"><i>03</i><span data-scramble>Proyectos</span></a>
+    <a href="#lab"><i>04</i><span data-scramble>Lab</span></a>
+    <a href="#ruta"><i>05</i><span data-scramble>Ruta</span></a>
+    <a href="#contacto"><i>06</i><span data-scramble>Contacto</span></a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas class="hero__canvas" id="net"></canvas>
+    <div class="hero__inner">
+      <p class="hero__kicker mono"><span class="dot"></span> Lima, Perú · UTEC · disponible para proyectos</p>
+      <h1 class="hero__title">
+        <span class="line"><span class="word" data-scramble-load>Fabricio</span></span>
+        <span class="line"><em class="serif">Ricapa</em><span class="hero__tag mono">aka Utechie</span></span>
+      </h1>
+      <div class="hero__roles mono">
+        <span>CiberSecurity Dev</span><b>/</b><span>Flutter Developer</span><b>/</b><span>Quantum Hacker</span>
+      </div>
+      <p class="hero__motto"><span class="mono">$ cat lema.txt</span><br><em class="serif">"Autodidacta: si no lo sé, lo aprendo."</em></p>
+    </div>
+    <div class="hero__meta mono">
+      <div><small>Track ganado</small>IBM Quantum Hackathon 2026</div>
+      <div><small>Estado</small><span class="typing" id="typing"></span></div>
+    </div>
+    <a href="#perfil" class="hero__scroll mono" aria-label="Bajar"><span>scroll</span><i></i></a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Kali Linux ✦ Nmap ✦ Qiskit ✦ Flutter ✦ Firebase ✦ Metasploit ✦ Wireshark ✦ OSINT ✦ three.js ✦ Supabase ✦ ESP32 ✦ TinyML ✦ Python ✦ C++ ✦ TryHackMe ✦ Linux Mint ✦ Windows Server ✦ </span>
+      <span>Kali Linux ✦ Nmap ✦ Qiskit ✦ Flutter ✦ Firebase ✦ Metasploit ✦ Wireshark ✦ OSINT ✦ three.js ✦ Supabase ✦ ESP32 ✦ TinyML ✦ Python ✦ C++ ✦ TryHackMe ✦ Linux Mint ✦ Windows Server ✦ </span>
+    </div>
+  </div>
+
+  <!-- 01 PERFIL -->
+  <section class="section" id="perfil">
+    <header class="section__head reveal">
+      <span class="section__num mono">01</span>
+      <h2 data-scramble>Perfil</h2>
+    </header>
+    <div class="perfil">
+      <div class="perfil__text reveal">
+        <p class="lead">Estudio <strong>Ciberseguridad en UTEC</strong> y construyo cosas que funcionan en el mundo real: apps publicadas, prototipos cuánticos y hardware que sale del laboratorio.</p>
+        <p>Soy parte de <strong>CSH — Cyber Security Hub</strong>, el club de ciberseguridad de la universidad, donde ahora mismo estamos armando la <strong>CSH CON 2026</strong>. Tuve experiencia laboral en <strong>Quantic Technology</strong>. Aprendo paso a paso, con poca teoría y mucha práctica, y siempre preguntando <em class="serif">por qué</em>.</p>
+        <p class="mono muted">// fuera del teclado: ajedrez en chess.com, Hacknet, The Farmer Was Replaced y RPGs de celular.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b data-count="1">0</b><sup>er</sup><span>lugar en IBM Quantum Hackathon 2026 (Qiskit Fall Fest)</span></div>
+        <div class="stat"><b data-count="15">0</b><sup>+</sup><span>proyectos entre apps, webs, IoT y hackathons</span></div>
+        <div class="stat"><b data-count="1">0</b><span>app en Google Play adquirida por una entidad pública</span></div>
+        <div class="stat"><b data-count="64">0</b><sup>GB</sup><span>de RAM en el Xeon que reviví con Linux Mint</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Q-NIÑO -->
+  <section class="section section--dark" id="qnino">
+    <header class="section__head reveal">
+      <span class="section__num mono">02</span>
+      <h2 data-scramble>Q-Niño</h2>
+      <span class="badge mono">🏆 1er lugar · Algoritmos y Aplicaciones</span>
+    </header>
+    <div class="qnino">
+      <div class="qnino__info reveal">
+        <p class="lead">Con el equipo <strong>Quantum Action</strong> ganamos el track de Algoritmos y Aplicaciones del <strong>IBM Quantum Hackathon 2026</strong>.</p>
+        <p>Q-Niño es un prototipo que usa <strong>Grover Adaptive Search</strong> con Qiskit para estudiar el <strong>Fenómeno de El Niño</strong> en Perú. Al empezar sentía que me faltaba dominar Qiskit. Igual ganamos.</p>
+        <ul class="team mono">
+          <li>Jefry Rojas</li><li>Sebastián Bimbi</li><li>Luis Núñez</li><li>Fabricio Ricapa</li>
+        </ul>
+        <p class="mono muted small">UNMSM · UNI · México · UTEC</p>
+      </div>
+      <div class="grover reveal" id="grover">
+        <div class="grover__head mono">
+          <span>grover_search.py — 4 qubits · 16 estados</span>
+          <span id="gIter">iteración 0</span>
+        </div>
+        <div class="grover__bars" id="gBars"></div>
+        <div class="grover__foot">
+          <div class="mono small">P(estado marcado) = <b id="gProb">6.25%</b></div>
+          <div class="grover__btns">
+            <button class="btn btn--sm" id="gStep">Oráculo + difusión ▸</button>
+            <button class="btn btn--sm btn--ghost" id="gReset">Reset</button>
+          </div>
+        </div>
+        <p class="grover__note mono small">Pruébalo: el algoritmo de Grover amplifica la amplitud del estado buscado. Con ~3 iteraciones lo encuentra con &gt;95% de probabilidad. Toca una barra para cambiar el estado marcado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PROYECTOS -->
+  <section class="section" id="proyectos">
+    <header class="section__head reveal">
+      <span class="section__num mono">03</span>
+      <h2 data-scramble>Proyectos</h2>
+    </header>
+    <div class="filters mono reveal" id="filters">
+      <button class="is-on" data-f="all">Todos</button>
+      <button data-f="mobile">Mobile</button>
+      <button data-f="web">Web</button>
+      <button data-f="hardware">Hardware / IoT</button>
+      <button data-f="hack">Hackathons</button>
+      <button data-f="code">Código</button>
+    </div>
+    <div class="projects" id="projects"></div>
+    <p class="more reveal">Además: <span>PlaySil</span> (trivia sobre San Ignacio), <span>Cuida San Ignacio</span>, la web de la <span>Promo 2025 del I.E. Tito Cusy Yupanqui</span>, <span>EducaPro</span> y <span>CiberBook</span>.</p>
+  </section>
+
+  <!-- 04 LAB -->
+  <section class="section section--dark" id="lab">
+    <header class="section__head reveal">
+      <span class="section__num mono">04</span>
+      <h2 data-scramble>Lab de seguridad</h2>
+    </header>
+    <div class="lab">
+      <div class="lab__info reveal">
+        <p class="lead">Estoy llevando un curso completo de <strong>hacking ético</strong>, y lo pruebo en mi propia red.</p>
+        <ul class="checklist mono">
+          <li>Kali Linux · Nmap · OSINT</li>
+          <li>Enumeración web y vulnerabilidades web</li>
+          <li>Metasploit · escalada de privilegios en Linux</li>
+          <li>Wireshark · CTFs en TryHackMe</li>
+          <li>PRET contra mi propia impresora Epson (puerto 9100)</li>
+          <li>Windows Server 2025 propio para mis webs</li>
+        </ul>
+        <p class="mono muted small">// la terminal de al lado es real. escribe <b>help</b>.</p>
+      </div>
+      <div class="term reveal" id="term">
+        <div class="term__bar"><i></i><i></i><i></i><span class="mono">utechie@kali: ~</span></div>
+        <div class="term__body mono" id="termBody"></div>
+        <form class="term__input mono" id="termForm" autocomplete="off">
+          <label for="termIn"><span class="ps">utechie@kali</span>:<span class="ps2">~</span>$</label>
+          <input id="termIn" spellcheck="false" autocapitalize="off" aria-label="Comando de terminal">
+        </form>
+        <div class="term__chips mono" id="termChips">
+          <button>help</button><button>whoami</button><button>nmap</button><button>projects</button><button>hack</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 RUTA -->
+  <section class="section" id="ruta">
+    <header class="section__head reveal">
+      <span class="section__num mono">05</span>
+      <h2 data-scramble>Ruta</h2>
+    </header>
+    <ol class="timeline" id="timeline">
+      <li class="reveal"><span class="mono">Ahora</span><h3>Buscando sponsors para la CSH CON 2026</h3><p>Con el Cyber Security Hub de UTEC, contactando empresas peruanas que patrocinen el evento.</p></li>
+      <li class="reveal"><span class="mono">2026</span><h3>1er lugar · IBM Quantum Hackathon</h3><p>Track Algoritmos y Aplicaciones, con Q-Niño y el equipo Quantum Action.</p></li>
+      <li class="reveal"><span class="mono">2026</span><h3>Semifinalista · Disruptón</h3><p>CycloDrone: dron con rotores cicloidales para inspección en minería subterránea.</p></li>
+      <li class="reveal"><span class="mono">2026</span><h3>Seleccionado · Demo Mode UTEC</h3><p>AgroLink, con una demo web de realidad aumentada.</p></li>
+      <li class="reveal"><span class="mono">—</span><h3>SILFY adquirida</h3><p>Una entidad pública adquirió la app. Estoy transfiriendo código, Firebase y la publicación.</p></li>
+      <li class="reveal"><span class="mono">—</span><h3>Quantic Technology</h3><p>Experiencia laboral en el sector tecnológico.</p></li>
+      <li class="reveal"><span class="mono">2026-2</span><h3>Ciberseguridad · UTEC</h3><p>Segundo ciclo. Álgebra Lineal, Discretas, Programación en Python y C++, Sistemas de Información.</p></li>
+    </ol>
+  </section>
+
+  <!-- 06 CONTACTO -->
+  <section class="section contact" id="contacto">
+    <header class="section__head reveal">
+      <span class="section__num mono">06</span>
+      <h2 data-scramble>Contacto</h2>
+    </header>
+    <p class="contact__big reveal">¿Hackathon, app o <em class="serif">algo raro</em>?<br><span>Hablemos.</span></p>
+    <div class="contact__links reveal">
+      <a class="magnet" href="https://www.linkedin.com/in/fabricio-ricapa/" target="_blank" rel="noopener"><small class="mono">01</small>LinkedIn<i>↗</i></a>
+      <a class="magnet" href="https://github.com/FabricioRCP" target="_blank" rel="noopener"><small class="mono">02</small>GitHub<i>↗</i></a>
+      <a class="magnet" href="https://www.instagram.com/fabricio_rcp/" target="_blank" rel="noopener"><small class="mono">03</small>Instagram<i>↗</i></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer mono">
+  <span>© 2026 Fabricio Raúl Ricapa Pérez Roca</span>
+  <span>Hecho a mano · sin frameworks · <span id="clock"></span> Lima</span>
+  <a href="#top">volver arriba ↑</a>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
