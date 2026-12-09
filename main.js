@@ -8,7 +8,6 @@ const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&g
 const GLYPHS = '!<>-_\\/[]{}—=+*^?#01アイウエオ';
 function scramble(el, dur = 600) {
   const text = el.dataset.text || (el.dataset.text = el.textContent);
-  if (reduced) return;
   const start = performance.now();
   cancelAnimationFrame(el._raf);
   const tick = now => {
@@ -176,7 +175,7 @@ boot();
       ctx.drawImage(CL[a.k].spr, x - s / 2, y - s / 2, s, s);
       return true;
     });
-    if (!reduced && Math.random() < .06) fire((Math.random() * nodes.length) | 0);
+    if (Math.random() < .06) fire((Math.random() * nodes.length) | 0);
 
     // neuronas, de atrás hacia adelante
     hover = null; let best = 28;
@@ -205,7 +204,7 @@ boot();
       ctx.fillStyle = CL[p.k].col; ctx.fillText(txt, p.px + 14, p.py);
     }
     ctx.globalAlpha = 1;
-    if (!reduced) requestAnimationFrame(draw);
+    requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
 })();
@@ -222,11 +221,11 @@ boot();
     if (del && i-- === 0) { del = false; w = (w + 1) % words.length; }
     setTimeout(step, del ? 30 : 60);
   };
-  if (reduced) el.textContent = words[0]; else step();
+  step();
 })();
 
 /* ---------- CURSOR + MAGNET ---------- */
-if (fine && !reduced) {
+if (fine) {
   const cur = $('#cursor');
   let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
   addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
@@ -294,72 +293,80 @@ $$('.stat').forEach(s => s.addEventListener('pointermove', e => {
 
 /* ---------- PROJECTS ---------- */
 const PROJECTS = [
-  { t: 'SILFY', h: 82, f: ['mobile'], flag: 'Google Play · adquirida', feat: true,
+  { t: 'SILFY', h: 82, f: ['mobile'], flag: 'Google Play · adquirida',
     d: 'App de turismo sostenible para San Ignacio, Cajamarca. Publicada en Google Play y adquirida por una entidad pública: hoy le transfiero el código, el proyecto de Firebase y la app.',
-    s: ['Flutter', 'Firebase', 'Android'],
-    g: '   ╭────────╮\n   │ ▓▓▓▓▓▓ │   ⛰  San Ignacio\n   │ ◉  ☕  │   ✦  turismo\n   │ ▓▓  ▓▓ │   ✦  sostenible\n   │   ▭    │\n   ╰────────╯' },
+    s: ['Flutter', 'Firebase', 'Android'] },
   { t: 'Q-Niño', h: 255, f: ['hack', 'code'], flag: '🏆 1er lugar IBM',
     d: 'Grover Adaptive Search con Qiskit para estudiar el Fenómeno de El Niño en Perú. IBM Quantum Hackathon 2026.',
-    s: ['Qiskit', 'Python', 'GAS'],
-    g: 'q0 ─H─■───────■─H─\nq1 ─H─■─[ O ]─■─H─\nq2 ─H─■───────■─H─\nq3 ─H─X─[ D ]─X─H─ ⟩ |ψ⟩' },
+    s: ['Qiskit', 'Python', 'GAS'] },
   { t: 'Cachimbo UTEC', h: 190, f: ['web'], flag: 'web',
     d: 'La web para estudiantes de UTEC: calculadora de notas, armador de horarios, trámites, sílabos, comunidad y un campus 3D navegable.',
-    s: ['three.js', 'Supabase', 'JS'],
-    g: '      ▄▄▄▄▄▄▄\n   ▄▀▀  ███  ▀▀▄\n  █  ▐█ ███ █▌  █   campus 3D\n  █▄▄▐█▄███▄█▌▄▄█\n  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀' },
+    s: ['three.js', 'Supabase', 'JS'] },
   { t: 'CraftIA', h: 30, f: ['hack', 'web'], flag: 'UTEC Ventures',
     d: 'Nació en el Hackathon Innova Vivienda y pivoteó hasta ser una plataforma que conecta constructoras con maestros de obra verificados.',
-    s: ['Startup', 'IA', 'Web'],
-    g: '  ┌──┐ ┌──┐ ┌──┐\n  │▒▒│─│▒▒│─│▒▒│  ✓ verificado\n  └──┘ └──┘ └──┘\n   ╲    │    ╱\n    ╲ [obra] ╱' },
+    s: ['Startup', 'IA', 'Web'] },
   { t: 'AgroLink', h: 120, f: ['web'], flag: 'Demo Mode 2026',
     d: 'Seleccionado para Demo Mode 2026 de UTEC, con una demo web de realidad aumentada.',
-    s: ['WebAR', 'Web'],
-    g: '    ╭─── AR ───╮\n    │  ⌐ 🌱 ¬  │\n    │ ⌐ 🌱🌱 ¬ │\n    ╰──────────╯\n  ▁▂▃▅▆▇ campo ▇▆▅▃▂▁' },
+    s: ['WebAR', 'Web'] },
   { t: 'CycloDrone', h: 15, f: ['hardware', 'hack'], flag: 'semifinal Disruptón',
     d: 'Dron con rotores cicloidales para inspección de seguridad en minería subterránea. Semifinalista de la Disruptón 2026.',
-    s: ['Hardware', 'Diseño', 'Minería'],
-    g: '  ⟳══╗     ╔══⟲\n     ╠═[◉]═╣\n  ⟳══╝  ▼  ╚══⟲\n   ░░░ túnel ░░░' },
+    s: ['Hardware', 'Diseño', 'Minería'] },
   { t: 'Guardián Colibrí', h: 160, f: ['hardware'], flag: 'IoT · TinyML',
     d: 'Comedero inteligente con ESP32-CAM, TinyML y Flask que reconoce aves. Proyecto de un equipo de 6 en Proyectos Interdisciplinarios II.',
-    s: ['ESP32-CAM', 'TinyML', 'Flask'],
-    g: '     ,_\n   >\' )   [ESP32-CAM]\n   ( ( \\   ◉ rec\n    \'\'|\\   🐦 detectado: 0.93' },
+    s: ['ESP32-CAM', 'TinyML', 'Flask'] },
   { t: 'LumiAlerta', h: 48, f: ['hardware', 'hack'], flag: 'Smart City',
     d: 'Monitoreo de alumbrado público con IoT e IA, construido para un hackathon Smart City en San Marcos.',
-    s: ['IoT', 'IA', 'Sensores'],
-    g: '   ◯    ◯    ●    ◯\n   │    │    │    │\n   │    │    ⚠    │\n ══╧════╧════╧════╧══' },
+    s: ['IoT', 'IA', 'Sensores'] },
   { t: 'Red de Transporte', h: 210, f: ['code'], flag: 'C++',
     d: 'Sistema de gestión de transporte público integrado en C++ para Programación II.',
-    s: ['C++', 'POO', 'Grafos'],
-    g: '  (A)───(B)───(C)\n   │ ╲   │   ╱\n  (D)───(E)───(F)' },
+    s: ['C++', 'POO', 'Grafos'] },
   { t: 'Desatasca el Auto', h: 0, f: ['code'], flag: 'Python',
     d: 'Puzzle tipo Rush Hour en Python, hecho en grupo para Programación I.',
-    s: ['Python', 'Juego'],
-    g: '  ┌──────────────┐\n  │ ██  ▓▓▓▓  ░░ │\n  │ ██  ▶▶     ═══▶ salida\n  │ ▒▒▒▒    ░░   │\n  └──────────────┘' },
+    s: ['Python', 'Juego'] },
 ];
 const grid = $('#projects');
-grid.innerHTML = PROJECTS.map(p => `
-  <article class="card reveal${p.feat ? ' card--feat' : ''}" style="--h:${p.h}" data-f="${p.f.join(' ')}">
-    <div class="card__top"><span>${p.f.map(x => '#' + x).join(' ')}</span><span class="card__flag">${p.flag}</span></div>
-    <pre class="card__glyph" aria-hidden="true">${esc(p.g)}</pre>
-    <h3>${p.t}</h3>
-    <p>${p.d}</p>
-    <div class="card__stack">${p.s.map(x => `<span>${x}</span>`).join('')}</div>
+const initials = t => t.split(/[\s-]+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+grid.innerHTML = PROJECTS.map((p, i) => `
+  <article class="row reveal" style="--h:${p.h}" data-i="${i}" data-f="${p.f.join(' ')}">
+    <span class="row__n mono">${String(i + 1).padStart(2, '0')}</span>
+    <h3 class="row__t">${p.t}</h3>
+    <p class="row__d">${p.d}</p>
+    <div class="row__meta mono"><span class="row__flag">${p.flag}</span><span>${p.s.join(' · ')}</span></div>
   </article>`).join('');
 observeReveals();
 
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $$('#filters button').forEach(x => x.classList.toggle('is-on', x === b));
-  $$('.card').forEach(c => c.classList.toggle('is-hidden', b.dataset.f !== 'all' && !c.dataset.f.split(' ').includes(b.dataset.f)));
+  $$('.row').forEach(c => c.classList.toggle('is-hidden', b.dataset.f !== 'all' && !c.dataset.f.split(' ').includes(b.dataset.f)));
 });
 
-if (fine && !reduced) $$('.card').forEach(c => {
-  c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    c.style.transform = `perspective(900px) rotateY(${(px - .5) * 10}deg) rotateX(${(.5 - py) * 10}deg)`;
-    c.style.setProperty('--mx', px * 100 + '%'); c.style.setProperty('--my', py * 100 + '%');
+/* vista previa flotante que sigue al cursor (solo desktop) */
+if (fine) {
+  const pv = document.createElement('div');
+  pv.className = 'preview'; pv.setAttribute('aria-hidden', 'true');
+  document.body.append(pv);
+  let tx = 0, ty = 0, px = 0, py = 0, on = false;
+  (function loop() {
+    px += (tx - px) * .15; py += (ty - py) * .15;
+    pv.style.transform = `translate(${px}px,${py}px) rotate(${(tx - px) * .04}deg)`;
+    requestAnimationFrame(loop);
+  })();
+  grid.addEventListener('pointermove', e => {
+    tx = e.clientX + 30; ty = e.clientY - 110;
+    if (!on) { px = tx; py = ty; }
+    const row = e.target.closest('.row');
+    if (!row) return;
+    if (pv.dataset.i !== row.dataset.i) {
+      const p = PROJECTS[row.dataset.i];
+      pv.dataset.i = row.dataset.i;
+      pv.style.setProperty('--h', p.h);
+      pv.innerHTML = `<b>${initials(p.t)}</b><span class="mono">${p.flag}</span><i class="mono">${p.s.join(' · ')}</i>`;
+    }
+    on = true; pv.classList.add('is-on');
   });
-  c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-});
+  grid.addEventListener('pointerleave', () => { on = false; pv.classList.remove('is-on'); });
+}
 
 /* ---------- GROVER (real math, 4 qubits) ---------- */
 (function grover() {
