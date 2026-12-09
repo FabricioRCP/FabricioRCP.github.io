@@ -59,74 +59,152 @@ function boot() {
 }
 boot();
 
-/* ---------- HERO NETWORK (qubits + packets) ---------- */
-(function net() {
+/* ---------- HERO BRAIN (red neuronal 3D) ---------- */
+(function brain() {
   const c = $('#net'), ctx = c.getContext('2d');
-  let w, h, dpr, pts = [], packets = [], mouse = { x: -9999, y: -9999 }, visible = true;
-  const resize = () => {
+  const CL = [ // clusters: color + etiquetas
+    { col: '#c4ff3a', tags: ['Kali Linux', 'Nmap', 'Metasploit', 'Wireshark', 'OSINT'] },
+    { col: '#9b7bff', tags: ['Qiskit', 'Grover', 'Q-Niño'] },
+    { col: '#38e1ff', tags: ['Flutter', 'Firebase', 'SILFY'] },
+    { col: '#ff8a3d', tags: ['ESP32', 'TinyML', 'CycloDrone'] },
+    { col: '#ff4fa3', tags: ['three.js', 'Supabase', 'Cachimbo'] },
+    { col: '#ffd23f', tags: ['Python', 'C++', 'ajedrez'] },
+  ];
+  // sprites de brillo pre-renderizados (rápido)
+  const sprite = col => {
+    const s = document.createElement('canvas'); s.width = s.height = 64;
+    const g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(.18, col); gr.addColorStop(.45, col + '55'); gr.addColorStop(1, col + '00');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s;
+  };
+  CL.forEach(k => k.spr = sprite(k.col));
+
+  let w, h, dpr, cx, cy, R, nodes = [], edges = [], pulses = [], visible = true;
+  let ay = 0, ax = -.25, vy = .0025, vx = 0, drag = null, hover = null, mouse = null;
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+
+  function build() {
+    const mobile = w < 900, n = mobile ? 150 : 280;
+    // centros de cluster repartidos en una esfera (espiral de Fibonacci)
+    const centers = CL.map((_, i) => {
+      const y = 1 - (i + .5) / CL.length * 2, r = Math.sqrt(1 - y * y), th = i * 2.4;
+      return [Math.cos(th) * r * .36, y * .36, Math.sin(th) * r * .36];
+    });
+    nodes = Array.from({ length: n }, (_, i) => {
+      const k = i % CL.length, [x, y, z] = centers[k];
+      return { x: x + gauss() * .48, y: y + gauss() * .48, z: z + gauss() * .48, k, fire: 0, s: .6 + Math.random() * .8 };
+    });
+    CL.forEach((cl, k) => cl.tags.forEach((t, j) => { nodes[k + j * CL.length * 3].label = t; }));
+    // sinapsis: 3 vecinos más cercanos
+    edges = []; const seen = new Set();
+    nodes.forEach((a, i) => {
+      a.nb = [];
+      nodes.map((b, j) => [j, (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2])
+        .sort((p, q) => p[1] - q[1]).slice(1, 4).forEach(([j]) => {
+          a.nb.push(j);
+          const key = i < j ? i + '-' + j : j + '-' + i;
+          if (!seen.has(key)) { seen.add(key); edges.push([i, j]); }
+        });
+    });
+    nodes.forEach((a, i) => a.nb.forEach(j => nodes[j].nb.includes(i) || nodes[j].nb.push(i)));
+    $('#netCount').textContent = `${n} / ${edges.length}`;
+  }
+  function resize() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     w = c.clientWidth; h = c.clientHeight;
     c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(140, Math.floor(w * h / 11000));
-    pts = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
-      ph: Math.random() * 6.28, q: Math.random() < .12,
-    }));
-  };
+    const mobile = w < 900;
+    cx = mobile ? w * .5 : w * .7; cy = mobile ? h * .24 : h * .47;
+    R = mobile ? Math.min(w * .36, h * .15) : Math.min(w * .26, h * .42);
+    if (!nodes.length || (nodes.length > 200) !== !mobile) build();
+  }
   resize(); addEventListener('resize', resize);
-  const hero = c.parentElement;
-  hero.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+
+  // interacción: arrastrar con inercia + hover dispara neuronas
+  c.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointerup', () => { drag = null; });
+  c.addEventListener('pointercancel', () => { drag = null; });
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    if (drag) {
+      vy = (e.clientX - drag.x) * .004; vx = (e.clientY - drag.y) * .004;
+      drag = { x: e.clientX, y: e.clientY };
+    }
+  });
+  c.addEventListener('pointerleave', () => { mouse = null; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(draw); }).observe(c);
-  const D = 130;
-  function draw(t) {
+
+  const fire = i => {
+    const a = nodes[i]; a.fire = 1;
+    a.nb.forEach(j => { if (pulses.length < 90) pulses.push({ a: i, b: j, t: 0, sp: .025 + Math.random() * .025 }); });
+  };
+
+  function draw() {
     if (!visible) return;
+    // rotación: autogiro + inercia del arrastre
+    ay += vy; ax += vx;
+    if (!drag) { vy += (.0025 - vy) * .02; vx *= .94; ax += (-.25 - ax) * .01; }
+    const sy = Math.sin(ay), cyR = Math.cos(ay), sx = Math.sin(ax), cxR = Math.cos(ax), fov = 2.6;
+    for (const p of nodes) {
+      const x1 = p.x * cyR - p.z * sy, z1 = p.x * sy + p.z * cyR;
+      const y1 = p.y * cxR - z1 * sx, z2 = p.y * sx + z1 * cxR;
+      const f = fov / (fov + z2);
+      p.px = cx + x1 * R * f; p.py = cy + y1 * R * f; p.pz = z2; p.f = f;
+      p.d = Math.max(.12, Math.min(1, (1.2 - z2) / 1.9)); // profundidad 0..1 (1 = cerca)
+      p.fire *= .94;
+    }
     ctx.clearRect(0, 0, w, h);
-    for (const p of pts) {
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < 160) { p.vx += dx / d * .05; p.vy += dy / d * .05; }
-      p.vx *= .985; p.vy *= .985;
-      p.vx += (Math.random() - .5) * .02; p.vy += (Math.random() - .5) * .02;
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
+    // halo de fondo
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.3);
+    g.addColorStop(0, 'rgba(124,92,255,.10)'); g.addColorStop(1, 'rgba(124,92,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(cx - R * 1.4, cy - R * 1.4, R * 2.8, R * 2.8);
+
+    // sinapsis
+    ctx.lineWidth = 1;
+    for (const [i, j] of edges) {
+      const a = nodes[i], b = nodes[j], al = (a.d + b.d) / 2 * .22 + (a.fire + b.fire) * .25;
+      ctx.strokeStyle = `rgba(190,200,230,${al})`;
+      ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
     }
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < D) {
-        ctx.strokeStyle = `rgba(160,170,200,${(1 - d / D) * .22})`;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        if (!reduced && Math.random() < .0006 && packets.length < 30) packets.push({ a, b, t: 0 });
-      }
-    }
-    for (const p of pts) {
-      // mouse link
-      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-      if (dm < 200) {
-        ctx.strokeStyle = `rgba(196,255,58,${(1 - dm / 200) * .5})`;
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-      }
-      if (p.q) { // qubit: orbiting state vector
-        p.ph += .02;
-        ctx.strokeStyle = 'rgba(124,92,255,.6)';
-        ctx.beginPath(); ctx.ellipse(p.x, p.y, 9, 3.5, 0, 0, 6.28); ctx.stroke();
-        ctx.fillStyle = '#c4ff3a';
-        ctx.beginPath(); ctx.arc(p.x + Math.cos(p.ph) * 9, p.y + Math.sin(p.ph) * 3.5, 1.8, 0, 6.28); ctx.fill();
-        ctx.fillStyle = '#cbbfff';
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.28); ctx.fill();
-      } else {
-        ctx.fillStyle = 'rgba(236,235,230,.55)';
-        ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
-      }
-    }
-    packets = packets.filter(k => {
-      k.t += .015;
-      const x = k.a.x + (k.b.x - k.a.x) * k.t, y = k.a.y + (k.b.y - k.a.y) * k.t;
-      ctx.fillStyle = '#38e1ff'; ctx.shadowColor = '#38e1ff'; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(x, y, 2, 0, 6.28); ctx.fill(); ctx.shadowBlur = 0;
-      return k.t < 1;
+    // impulsos viajando
+    ctx.globalCompositeOperation = 'lighter';
+    pulses = pulses.filter(q => {
+      q.t += q.sp;
+      const a = nodes[q.a], b = nodes[q.b];
+      if (q.t >= 1) { b.fire = Math.max(b.fire, .9); if (Math.random() < .35 && pulses.length < 90) { const j = b.nb[(Math.random() * b.nb.length) | 0]; pulses.push({ a: q.b, b: j, t: 0, sp: q.sp }); } return false; }
+      const x = a.px + (b.px - a.px) * q.t, y = a.py + (b.py - a.py) * q.t, s = 14 * (a.f + b.f) / 2;
+      ctx.drawImage(CL[a.k].spr, x - s / 2, y - s / 2, s, s);
+      return true;
     });
+    if (!reduced && Math.random() < .06) fire((Math.random() * nodes.length) | 0);
+
+    // neuronas, de atrás hacia adelante
+    hover = null; let best = 28;
+    const order = nodes.map((p, i) => i).sort((i, j) => nodes[j].pz - nodes[i].pz);
+    for (const i of order) {
+      const p = nodes[i], s = (13 + p.fire * 24) * p.s * p.f * (R / 260 + .4);
+      ctx.globalAlpha = Math.min(1, p.d * .9 + p.fire);
+      ctx.drawImage(CL[p.k].spr, p.px - s / 2, p.py - s / 2, s, s);
+      if (mouse) { const dm = Math.hypot(p.px - mouse.x, p.py - mouse.y); if (dm < best && p.d > .5) { best = dm; hover = i; } }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    if (hover !== null && nodes[hover].fire < .3) fire(hover);
+
+    // etiquetas
+    ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
+    for (const p of nodes) {
+      const show = p.label && (p.d > .55 || p.fire > .4);
+      const hv = hover !== null && nodes[hover] === p;
+      if (!show && !hv) continue;
+      const txt = p.label || '';
+      if (!txt) continue;
+      ctx.globalAlpha = Math.min(1, (p.d - .45) * 2 + p.fire + (hv ? 1 : 0));
+      ctx.fillStyle = 'rgba(6,7,10,.65)';
+      const tw = ctx.measureText(txt).width;
+      ctx.fillRect(p.px + 9, p.py - 9, tw + 10, 18);
+      ctx.fillStyle = CL[p.k].col; ctx.fillText(txt, p.px + 14, p.py);
+    }
+    ctx.globalAlpha = 1;
     if (!reduced) requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
