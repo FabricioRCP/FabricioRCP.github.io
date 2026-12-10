@@ -224,6 +224,7 @@ p+p{margin-top:14px}
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:900px){
   .nav__burger{display:block;z-index:2}
+  .nav.is-scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,7,10,.92)} /* el blur rompería el menú fijo */
   .nav__links{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:10px;padding:var(--pad);background:rgba(6,7,10,.97);backdrop-filter:blur(10px);clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .7s cubic-bezier(.77,0,.18,1)}
   .nav__links.is-open{clip-path:circle(150% at calc(100% - 40px) 36px)}
   .nav__links a{font-size:2.6rem;color:#fff;font-weight:700;letter-spacing:-.03em}
@@ -245,7 +246,15 @@ p+p{margin-top:14px}
   .stat{padding:18px}
   .grover{padding:14px}
   .grover__bars{gap:2px}
-  .term__body{height:300px;font-size:.66rem;padding:12px}
+  .term__body{height:260px;font-size:.68rem;padding:12px}
+  .term__input input{font-size:16px} /* evita el zoom automático de iOS */
+  .term__input{font-size:.75rem;align-items:center}
+  .perfil__text p.mono{font-size:.78rem}
+  .hero__meta{grid-template-columns:1fr;gap:14px}
+  .hero__title{font-size:clamp(2.8rem,14vw,4rem)}
+  .section__head h2{font-size:clamp(2.4rem,12vw,3.4rem)}
+  .lead{font-size:1.15rem}
+  .contact__links a{padding:18px 22px}
 }
 @media (prefers-reduced-motion:reduce){
   .grain{animation:none}
