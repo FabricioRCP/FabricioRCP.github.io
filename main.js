@@ -5,7 +5,7 @@ const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 /* ---------- SCRAMBLE ---------- */
-const GLYPHS = '!<>-_\\/[]{}—=+*^?#01アイウエオ';
+const GLYPHS = '!<>-_/[]{}=+*^?#01';
 function scramble(el, dur = 600) {
   const text = el.dataset.text || (el.dataset.text = el.textContent);
   const start = performance.now();
@@ -67,19 +67,20 @@ boot();
     { col: '#38e1ff', tags: ['Flutter', 'Firebase', 'SILFY'] },
     { col: '#ff8a3d', tags: ['ESP32', 'TinyML', 'CycloDrone'] },
     { col: '#ff4fa3', tags: ['three.js', 'Supabase', 'Cachimbo'] },
-    { col: '#ffd23f', tags: ['Python', 'C++', 'ajedrez'] },
+    { col: '#ffd23f', tags: ['Python', 'C++', 'MATLAB'] },
   ];
   // sprites de brillo pre-renderizados (rápido)
   const sprite = col => {
     const s = document.createElement('canvas'); s.width = s.height = 64;
     const g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, '#fff'); gr.addColorStop(.18, col); gr.addColorStop(.45, col + '55'); gr.addColorStop(1, col + '00');
+    const [r, gg, b] = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16)), rgba = a => `rgba(${r},${gg},${b},${a})`;
+    gr.addColorStop(0, '#fff'); gr.addColorStop(.18, rgba(1)); gr.addColorStop(.45, rgba(.33)); gr.addColorStop(1, rgba(0));
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s;
   };
   CL.forEach(k => k.spr = sprite(k.col));
 
-  let w, h, dpr, cx, cy, R, nodes = [], edges = [], pulses = [], visible = true;
-  let ay = 0, ax = -.25, vy = .0025, vx = 0, drag = null, hover = null, mouse = null;
+  let w, h, dpr, cx, cy, R, nodes = [], edges = [], pulses = [], visible = true, running = false;
+  let ay = 0, ax = -.25, vy = .004, vx = 0, drag = null, hover = null, mouse = null;
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
 
   function build() {
@@ -94,6 +95,7 @@ boot();
       return { x: x + gauss() * .48, y: y + gauss() * .48, z: z + gauss() * .48, k, fire: 0, s: .6 + Math.random() * .8 };
     });
     CL.forEach((cl, k) => cl.tags.forEach((t, j) => { nodes[k + j * CL.length * 3].label = t; }));
+    pulses = []; // las señales viejas apuntan a neuronas que ya no existen
     // sinapsis: 3 vecinos más cercanos
     edges = []; const seen = new Set();
     nodes.forEach((a, i) => {
@@ -131,7 +133,8 @@ boot();
     }
   });
   c.addEventListener('pointerleave', () => { mouse = null; });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(draw); }).observe(c);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(c);
+  const start = () => { if (visible && !running) { running = true; requestAnimationFrame(draw); } };
 
   const fire = i => {
     const a = nodes[i]; a.fire = 1;
@@ -139,10 +142,10 @@ boot();
   };
 
   function draw() {
-    if (!visible) return;
+    if (!visible) { running = false; return; }
     // rotación: autogiro + inercia del arrastre
     ay += vy; ax += vx;
-    if (!drag) { vy += (.0025 - vy) * .02; vx *= .94; ax += (-.25 - ax) * .01; }
+    if (!drag) { vy += (.004 - vy) * .02; vx *= .94; ax += (-.25 - ax) * .01; }
     const sy = Math.sin(ay), cyR = Math.cos(ay), sx = Math.sin(ax), cxR = Math.cos(ax), fov = 2.6;
     for (const p of nodes) {
       const x1 = p.x * cyR - p.z * sy, z1 = p.x * sy + p.z * cyR;
@@ -192,7 +195,7 @@ boot();
     // etiquetas
     ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
     for (const p of nodes) {
-      const show = p.label && (p.d > .55 || p.fire > .4);
+      const show = p.label && (p.d > (w < 900 ? .8 : .55) || p.fire > .4);
       const hv = hover !== null && nodes[hover] === p;
       if (!show && !hv) continue;
       const txt = p.label || '';
@@ -206,13 +209,13 @@ boot();
     ctx.globalAlpha = 1;
     requestAnimationFrame(draw);
   }
-  requestAnimationFrame(draw);
+  start();
 })();
 
 /* ---------- TYPING STATUS ---------- */
 (function typing() {
   const el = $('#typing');
-  const words = ['hackeando mi impresora (legalmente)', 'armando la CSH CON 2026', 'escribiendo Flutter', 'resolviendo CTFs en TryHackMe', 'aprendiendo algo nuevo'];
+  const words = ['hackeando mi impresora (legalmente)', 'escribiendo Flutter', 'resolviendo CTFs en TryHackMe', 'aprendiendo algo nuevo'];
   let w = 0, i = 0, del = false;
   const step = () => {
     const word = words[w];
@@ -297,7 +300,7 @@ const PROJECTS = [
     d: 'App de turismo sostenible para San Ignacio, Cajamarca. Publicada en Google Play y adquirida por una entidad pública: hoy le transfiero el código, el proyecto de Firebase y la app.',
     s: ['Flutter', 'Firebase', 'Android'] },
   { t: 'Q-Niño', h: 255, f: ['hack', 'code'], flag: '🏆 1er lugar IBM',
-    d: 'Grover Adaptive Search con Qiskit para estudiar el Fenómeno de El Niño en Perú. IBM Quantum Hackathon 2026.',
+    d: 'Grover Adaptive Search con Qiskit para estudiar el Fenómeno de El Niño. IBM Quantum Hackathon 2026.',
     s: ['Qiskit', 'Python', 'GAS'] },
   { t: 'Cachimbo UTEC', h: 190, f: ['web'], flag: 'web',
     d: 'La web para estudiantes de UTEC: calculadora de notas, armador de horarios, trámites, sílabos, comunidad y un campus 3D navegable.',
@@ -315,7 +318,7 @@ const PROJECTS = [
     d: 'Comedero inteligente con ESP32-CAM, TinyML y Flask que reconoce aves. Proyecto de un equipo de 6 en Proyectos Interdisciplinarios II.',
     s: ['ESP32-CAM', 'TinyML', 'Flask'] },
   { t: 'LumiAlerta', h: 48, f: ['hardware', 'hack'], flag: 'Smart City',
-    d: 'Monitoreo de alumbrado público con IoT e IA, construido para un hackathon Smart City en San Marcos.',
+    d: 'Monitoreo de alumbrado público con IoT e IA, construido para un hackathon Smart City.',
     s: ['IoT', 'IA', 'Sensores'] },
   { t: 'Red de Transporte', h: 210, f: ['code'], flag: 'C++',
     d: 'Sistema de gestión de transporte público integrado en C++ para Programación II.',
@@ -411,9 +414,8 @@ if (fine) {
   <span class="c">quantum</span>     el hackathon de IBM
   <span class="c">hack</span>        ...
   <span class="c">social</span>      redes
-  <span class="c">chess</span>       ♟
   <span class="c">clear</span>       limpiar`,
-    whoami: () => `<span class="w">Fabricio Raúl Ricapa Pérez Roca</span> <span class="d">(aka Utechie)</span>
+    whoami: () => `<span class="w">Fabricio Ricapa</span> <span class="d">(aka Utechie)</span>
 Ciberseguridad @ UTEC · 2do ciclo · miembro de CSH
 CiberSecurity Dev | Flutter Developer
 <span class="p">"Autodidacta: si no lo sé, lo aprendo."</span>`,
@@ -439,21 +441,12 @@ PORT      STATE  SERVICE      VERSION
 Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds`,
     quantum: () => `<span class="p">IBM Quantum Hackathon 2026 · Qiskit Fall Fest</span>
 track: Algoritmos y Aplicaciones → <span class="c">1er lugar</span>
-equipo: Quantum Action (Jefry, Sebastián, Luis, Fabricio)
+equipo: Quantum Action
 proyecto: Q-Niño · Grover Adaptive Search sobre El Niño
 <span class="d">// sube a la sección 02 y corre Grover tú mismo</span>`,
     social: () => `linkedin   <a class="c" href="https://www.linkedin.com/in/fabricio-ricapa/" target="_blank" rel="noopener">/in/fabricio-ricapa</a>
 github     <a class="c" href="https://github.com/FabricioRCP" target="_blank" rel="noopener">FabricioRCP</a>
 instagram  <a class="c" href="https://www.instagram.com/fabricio_rcp/" target="_blank" rel="noopener">@fabricio_rcp</a>`,
-    chess: () => `  ♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜
-  ♟ ♟ ♟ ♟ ·  ♟ ♟ ♟
-  · · · · · · · ·
-  · · · · ♟ · · ·
-  · · · · ♙ · · ·
-  · · · · · ♘ · ·
-  ♙ ♙ ♙ ♙ · ♙ ♙ ♙
-  ♖ ♘ ♗ ♕ ♔ ♗ · ♖
-<span class="d">1. e4 e5 2. Nf3 — juego en chess.com, ¿retas?</span>`,
     sudo: () => `<span class="e">[sudo] fabricio no está en el archivo sudoers. Este incidente será reportado.</span>`,
     ls: () => `<span class="p">proyectos/</span>  <span class="p">ctf/</span>  <span class="p">qiskit/</span>  lema.txt  cv.pdf  .secretos`,
     'cat lema.txt': () => `Autodidacta: si no lo sé, lo aprendo.`,
@@ -486,8 +479,3 @@ instagram  <a class="c" href="https://www.instagram.com/fabricio_rcp/" target="_
   $('#termChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) run(b.textContent); });
   body.addEventListener('click', () => { if (!getSelection().toString()) input.focus({ preventScroll: true }); });
 })();
-
-/* ---------- CLOCK (Lima) ---------- */
-const clock = $('#clock');
-const tickClock = () => { clock.textContent = new Date().toLocaleTimeString('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit' }); };
-tickClock(); setInterval(tickClock, 30000);
