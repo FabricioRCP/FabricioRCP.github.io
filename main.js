@@ -62,13 +62,14 @@ boot();
 (function brain() {
   const c = $('#net'), ctx = c.getContext('2d');
   const CL = [ // clusters: color + etiquetas
-    { col: '#c4ff3a', tags: ['Kali Linux', 'Nmap', 'Metasploit', 'Wireshark', 'OSINT', 'Forense RAM', 'CSH'] },
-    { col: '#9b7bff', tags: ['Qiskit', 'Grover', 'Q-Niño'] },
-    { col: '#38e1ff', tags: ['Flutter', 'Firebase', 'SILFY'] },
+    { col: '#c4ff3a', tags: ['Kali Linux', 'Nmap', 'Metasploit', 'Wireshark', 'OSINT', 'Forense RAM', 'Volatility 3', 'CSH'] },
+    { col: '#9b7bff', tags: ['Qiskit', 'Grover', 'Q-Niño', 'Optimización'] },
+    { col: '#38e1ff', tags: ['Flutter', 'Firebase', 'SILFY', 'Dart', 'Clean Architecture', 'Figma'] },
     { col: '#ff8a3d', tags: ['ESP32', 'TinyML', 'CycloDrone', 'LumiAlerta'] },
-    { col: '#ff4fa3', tags: ['three.js', 'Supabase', 'Cachimbo'] },
-    { col: '#ffd23f', tags: ['Python', 'C++', 'MATLAB'] },
-    { col: '#4d8dff', tags: ['DISCA', 'IA', 'Amauta'] },
+    { col: '#ff4fa3', tags: ['three.js', 'Supabase', 'Cachimbo', 'WebAR'] },
+    { col: '#ffd23f', tags: ['Python', 'C++', 'MATLAB', 'POO', 'IEEE Xtreme'] },
+    { col: '#4d8dff', tags: ['DISCA', 'IA', 'Amauta', 'Gemini', 'Copilot', 'Prototipado con IA'] },
+    { col: '#eaeae4', tags: ['Autor', 'Modelo de negocio', 'Propuesta de valor', 'Gestión pública', 'Inglés B2'] },
   ];
   // sprites de brillo pre-renderizados (rápido)
   const sprite = col => {
@@ -93,9 +94,10 @@ boot();
     });
     nodes = Array.from({ length: n }, (_, i) => {
       const k = i % CL.length, [x, y, z] = centers[k];
-      return { x: x + gauss() * .48, y: y + gauss() * .48, z: z + gauss() * .48, k, fire: 0, s: .6 + Math.random() * .8 };
+      return { x: x + gauss() * .48, y: y + gauss() * .48, z: z + gauss() * .48, k, fire: 0, la: 0, s: .6 + Math.random() * .8 };
     });
-    CL.forEach((cl, k) => cl.tags.forEach((t, j) => { nodes[k + j * CL.length * 3].label = t; }));
+    // máx. 9 etiquetas por grupo: en celular solo hay 150 neuronas
+    CL.forEach((cl, k) => cl.tags.forEach((t, j) => { nodes[k + j * CL.length * 2].label = t; }));
     pulses = []; // las señales viejas apuntan a neuronas que ya no existen
     // sinapsis: 3 vecinos más cercanos
     edges = []; const seen = new Set();
@@ -193,24 +195,48 @@ boot();
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     if (hover !== null && nodes[hover].fire < .3) fire(hover);
 
-    // etiquetas
+    // etiquetas: gana la más cercana (o la que ya se ve) y se ocultan las que la taparían
     ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.textBaseline = 'middle';
-    for (const p of nodes) {
-      const show = p.label && (p.d > (w < 900 ? .8 : .55) || p.fire > .4);
+    const taken = [], near = w < 900 ? .75 : .55;
+    for (const p of nodes.filter(p => p.label).sort((a, b) => b.d + b.la * .3 - a.d - a.la * .3)) {
       const hv = hover !== null && nodes[hover] === p;
-      if (!show && !hv) continue;
-      const txt = p.label || '';
-      if (!txt) continue;
-      ctx.globalAlpha = Math.min(1, (p.d - .45) * 2 + p.fire + (hv ? 1 : 0));
-      ctx.fillStyle = 'rgba(6,7,10,.65)';
-      const tw = ctx.measureText(txt).width;
-      ctx.fillRect(p.px + 9, p.py - 9, tw + 10, 18);
-      ctx.fillStyle = CL[p.k].col; ctx.fillText(txt, p.px + 14, p.py);
+      const x = p.px + 9, y = p.py - 9, tw = p.tw ||= ctx.measureText(p.label).width + 10;
+      const free = x + tw < w && !taken.some(t => x < t[0] + t[2] + 4 && t[0] < x + tw + 4 && Math.abs(y - t[1]) < 20);
+      const on = hv || (free && p.d > near);
+      if (on) taken.push([x, y, tw]);
+      p.la += ((on ? 1 : 0) - p.la) * .12;
+      if (p.la < .03) continue;
+      ctx.globalAlpha = p.la * (hv ? 1 : Math.min(1, p.d * 1.15));
+      ctx.fillStyle = 'rgba(6,7,10,.65)'; ctx.fillRect(x, y, tw, 18);
+      ctx.fillStyle = CL[p.k].col; ctx.fillText(p.label, p.px + 14, p.py);
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(draw);
   }
   start();
+})();
+
+/* ---------- LOGROS (rotan solos) ---------- */
+(function logros() {
+  const [tipo, texto] = $('#logro').children;
+  const L = [
+    ['1er lugar', 'IBM Quantum Hackathon 2026'],
+    ['1er lugar', 'Hackathon Smart City 2026'],
+    ['Fundador', 'DISCA, empresa de software'],
+    ['App adquirida', 'SILFY, en Google Play'],
+    ['2do puesto', 'Demo Mode UTEC 2026'],
+    ['Mejor de la sección', 'Proyectos Interdisciplinarios II'],
+    ['Semifinalista', 'Disruptón 2026'],
+    ['Autor', '74 ideas de negocios digitales'],
+  ];
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    i = (i + 1) % L.length;
+    tipo.textContent = L[i][0];
+    texto.textContent = texto.dataset.text = L[i][1];
+    if (!reduced) scramble(texto, 700);
+  }, 3500);
 })();
 
 /* ---------- TYPING STATUS ---------- */
@@ -238,7 +264,7 @@ if (fine) {
     cur.style.transform = `translate(${cx}px,${cy}px)`;
     requestAnimationFrame(loop);
   })();
-  document.addEventListener('pointerover', e => cur.classList.toggle('is-hover', !!e.target.closest('a,button,.gbar')));
+  document.addEventListener('pointerover', e => cur.classList.toggle('is-hover', !!e.target.closest('a,button')));
   $$('.magnet').forEach(m => {
     m.addEventListener('pointermove', e => {
       const r = m.getBoundingClientRect();
@@ -321,7 +347,7 @@ const PROJECTS = [
     d: 'Nació en el Hackathon Innova Vivienda y pivoteó hasta ser una plataforma que conecta constructoras con maestros de obra verificados.',
     s: ['Startup', 'IA', 'Web'],
     l: { Código: 'https://github.com/FabricioRCP/CraftIA---HACKATON-UTEC-VENTURES' } },
-  { t: 'Guardián de Aves', h: 160, f: ['hardware'], flag: '🏆 mejor de la sección',
+  { t: 'Guardián de Aves', h: 160, f: ['hardware'], flag: '🏆 mejor de la sección · PI 2',
     d: 'Comedero inteligente con ESP32-CAM, TinyML y Flask que reconoce aves. Mejor proyecto de la sección en Proyectos Interdisciplinarios II.',
     s: ['ESP32-CAM', 'TinyML', 'Flask'],
     l: { Código: 'https://github.com/FabricioRCP/guardian-aves' } },
@@ -346,6 +372,10 @@ const PROJECTS = [
   { t: 'Desatasca el Auto', h: 0, f: ['code'], flag: 'Python',
     d: 'Puzzle tipo Rush Hour en Python, hecho en grupo para Programación I.',
     s: ['Python', 'Juego'] },
+  { t: 'EducaPro', h: 55, f: ['mobile'], flag: '2024',
+    d: 'App educativa para leer libros clásicos sin derechos de autor e historias reales que inspiran. Uno de mis primeros proyectos con Flutter.',
+    s: ['Flutter', 'Educación'],
+    l: { Código: 'https://github.com/FabricioRCP/Web_EducaPro' } },
 ];
 const grid = $('#projects');
 const initials = t => t.split(/[\s-]+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -399,35 +429,6 @@ if (fine) {
   grid.addEventListener('pointerleave', () => { on = false; pv.classList.remove('is-on'); });
 }
 
-/* ---------- GROVER (real math, 4 qubits) ---------- */
-(function grover() {
-  const N = 16, bars = $('#gBars');
-  let amp, mark = 11, it = 0;
-  bars.innerHTML = Array.from({ length: N }, (_, i) =>
-    `<div class="gbar" data-i="${i}" title="|${i.toString(2).padStart(4, '0')}⟩"><i></i><span>${i.toString(2).padStart(4, '0')}</span></div>`).join('');
-  const els = $$('.gbar', bars);
-  const render = () => {
-    els.forEach((el, i) => {
-      el.classList.toggle('is-mark', i === mark);
-      el.classList.toggle('is-neg', amp[i] < 0);
-      $('i', el).style.height = Math.abs(amp[i]) * 50 + '%'; // amplitude: 1.0 = half height
-    });
-    $('#gIter').textContent = 'iteración ' + it;
-    $('#gProb').textContent = (amp[mark] ** 2 * 100).toFixed(2) + '%';
-  };
-  const reset = () => { amp = Array(N).fill(1 / Math.sqrt(N)); it = 0; render(); };
-  $('#gStep').addEventListener('click', () => {
-    amp[mark] *= -1; render();                         // oráculo
-    setTimeout(() => {                                 // difusión: inversión sobre la media
-      const mean = amp.reduce((a, b) => a + b) / N;
-      amp = amp.map(a => 2 * mean - a); it++; render();
-    }, reduced ? 0 : 450);
-  });
-  $('#gReset').addEventListener('click', reset);
-  bars.addEventListener('click', e => { const b = e.target.closest('.gbar'); if (b) { mark = +b.dataset.i; reset(); } });
-  reset();
-})();
-
 /* ---------- TERMINAL ---------- */
 (function term() {
   const body = $('#termBody'), form = $('#termForm'), input = $('#termIn');
@@ -448,13 +449,13 @@ if (fine) {
 Ciberseguridad @ UTEC · 2do ciclo · miembro de CSH
 CiberSecurity Dev | Flutter Developer
 <span class="p">"Autodidacta: si no lo sé, lo aprendo."</span>`,
-    skills: () => `<span class="c">[seguridad]</span>  kali · nmap · osint · metasploit · wireshark · privesc linux · PRET
-<span class="c">[mobile]</span>     flutter · dart · firebase · google play
+    skills: () => `<span class="c">[seguridad]</span>  kali · nmap · osint · metasploit · wireshark · forense ram · volatility 3 · privesc linux · PRET
+<span class="c">[mobile]</span>     flutter · dart · firebase · clean architecture · figma
 <span class="c">[web]</span>        js · three.js · supabase · webAR
 <span class="c">[quantum]</span>    qiskit · grover adaptive search
 <span class="c">[hardware]</span>   esp32 · esp32-cam · tinyml · flask
 <span class="c">[code]</span>       python · c++ · matlab
-<span class="c">[infra]</span>      windows server 2025 · linux mint · dual boot`,
+<span class="c">[infra]</span>      windows server 2025`,
     projects: () => PROJECTS.map(p => `<span class="c">→</span> <span class="w">${p.t.padEnd(18)}</span><span class="d">${p.s.join(', ')}</span>`).join('\n'),
     nmap: () => `Starting Nmap 7.95 ( https://nmap.org )
 Nmap scan report for <span class="w">fabricio.utec</span> (10.0.20.26)
@@ -472,7 +473,7 @@ Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds`,
 track: Algoritmos y Aplicaciones → <span class="c">1er lugar</span>
 equipo: Quantum Action
 proyecto: Q-Niño · Grover Adaptive Search sobre El Niño
-<span class="d">// sube a la sección 02 y corre Grover tú mismo</span>`,
+<a class="c" href="https://q-nino.vercel.app" target="_blank" rel="noopener">q-nino.vercel.app</a>`,
     social: () => `linkedin   <a class="c" href="https://www.linkedin.com/in/fabricio-ricapa/" target="_blank" rel="noopener">/in/fabricio-ricapa</a>
 github     <a class="c" href="https://github.com/FabricioRCP" target="_blank" rel="noopener">FabricioRCP</a>
 instagram  <a class="c" href="https://www.instagram.com/fabricio_rcp/" target="_blank" rel="noopener">@fabricio_rcp</a>
