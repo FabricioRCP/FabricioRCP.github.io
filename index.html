@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabricio Ricapa | Portafolio: Ciberseguridad, Flutter y Cuántica</title>
-<meta name="description" content="Portafolio de Fabricio Ricapa (Utechie): estudiante de Ciberseguridad en UTEC, Flutter developer y ganador del IBM Quantum Hackathon 2026.">
+<meta name="description" content="Portafolio de Fabricio Ricapa (Utechie): fundador de DISCA, estudiante de Ciberseguridad en UTEC, Flutter developer y ganador del IBM Quantum Hackathon 2026.">
 <meta name="google-site-verification" content="HadrYSL-KmPP_dorBCaOWKbQW2E79TZ4eWhuCBnbEwo">
 <meta name="author" content="Fabricio Ricapa">
 <link rel="canonical" href="https://fabriciorcp.github.io/">
@@ -32,12 +32,16 @@
        "@type": "Person", "@id": "https://fabriciorcp.github.io/#persona",
        "name": "Fabricio Ricapa", "alternateName": ["Utechie", "FabricioRCP"],
        "url": "https://fabriciorcp.github.io/",
-       "description": "Estudiante de Ciberseguridad en UTEC, Flutter developer y ganador del IBM Quantum Hackathon 2026.",
+       "jobTitle": "Fundador de DISCA",
+       "description": "Fundador de DISCA, estudiante de Ciberseguridad en UTEC, Flutter developer y ganador del IBM Quantum Hackathon 2026.",
        "affiliation": {"@type": "CollegeOrUniversity", "name": "UTEC - Universidad de Ingeniería y Tecnología"},
        "award": "1er lugar en Algoritmos y Aplicaciones, IBM Quantum Hackathon 2026 (Qiskit Fall Fest)",
        "knowsAbout": ["Ciberseguridad", "Flutter", "Computación cuántica", "Qiskit", "Desarrollo de software"],
-       "sameAs": ["https://www.linkedin.com/in/fabricio-ricapa/", "https://github.com/FabricioRCP", "https://www.instagram.com/fabricio_rcp/"]
-     }}
+       "sameAs": ["https://www.linkedin.com/in/fabricio-ricapa/", "https://github.com/FabricioRCP", "https://www.instagram.com/fabricio_rcp/", "https://medium.com/@fabricioricapa"]
+     }},
+    {"@type": "Organization", "@id": "https://disca-web.vercel.app/#org", "name": "DISCA", "url": "https://disca-web.vercel.app/",
+     "description": "Empresa de software: datos, ingeniería, software, ciberseguridad y arquitectura.",
+     "founder": {"@id": "https://fabriciorcp.github.io/#persona"}}
   ]
 }
 </script>
@@ -46,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="is-loading">
 
@@ -68,10 +72,11 @@
   <nav class="nav__links" id="navLinks">
     <a href="#perfil"><i>01</i><span data-scramble>Perfil</span></a>
     <a href="#qnino"><i>02</i><span data-scramble>Q-Niño</span></a>
-    <a href="#proyectos"><i>03</i><span data-scramble>Proyectos</span></a>
-    <a href="#lab"><i>04</i><span data-scramble>Lab</span></a>
-    <a href="#ruta"><i>05</i><span data-scramble>Ruta</span></a>
-    <a href="#contacto"><i>06</i><span data-scramble>Contacto</span></a>
+    <a href="#disca"><i>03</i><span data-scramble>DISCA</span></a>
+    <a href="#proyectos"><i>04</i><span data-scramble>Proyectos</span></a>
+    <a href="#lab"><i>05</i><span data-scramble>Lab</span></a>
+    <a href="#ruta"><i>06</i><span data-scramble>Ruta</span></a>
+    <a href="#contacto"><i>07</i><span data-scramble>Contacto</span></a>
   </nav>
   <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
 </header>
@@ -83,7 +88,7 @@
     <canvas class="hero__canvas" id="net" aria-label="Red neuronal 3D con mis habilidades"></canvas>
     <p class="hero__hint mono" aria-hidden="true">mi cerebro · <b id="netCount">0 / 0</b> neuronas · sinapsis<br>arrastra para girar</p>
     <div class="hero__inner">
-      <p class="hero__kicker mono"><span class="dot"></span> Ciberseguridad · UTEC · disponible para proyectos</p>
+      <p class="hero__kicker mono"><span class="dot"></span> Ciberseguridad · UTEC · fundador de DISCA</p>
       <h1 class="hero__title" aria-label="Fabricio Ricapa">
         <span class="line"><span class="word" data-scramble-load>Fabricio</span></span>
         <span class="line"><em class="serif">Ricapa</em><span class="hero__tag mono">aka Utechie</span></span>
@@ -159,10 +164,42 @@
     </div>
   </section>
 
-  <!-- 03 PROYECTOS -->
-  <section class="section" id="proyectos">
+  <!-- 03 DISCA -->
+  <section class="section disca" id="disca">
     <header class="section__head reveal">
       <span class="section__num mono">03</span>
+      <h2 data-scramble>DISCA</h2>
+      <span class="badge mono">fundador · 2026</span>
+    </header>
+    <div class="disca__grid" id="discaGrid">
+      <svg class="disca__mark reveal" viewBox="0 6 100 88" role="img" aria-label="Símbolo de DISCA: cinco piedras encajadas, una por disciplina">
+        <path data-p="d" d="M50.49 6.87L63.94 30.54Q65.03 32.45 62.88 32.93L32.82 39.54Q30.68 40.01 31.76 38.10L49.51 6.87Q50.00 6.00 50.49 6.87Z"/>
+        <path data-p="i" d="M30.56 43.52L47.87 39.71Q50.02 39.24 49.75 41.42L46.75 65.64Q46.48 67.83 44.29 67.99L15.70 70.06Q13.51 70.22 14.60 68.31L27.33 45.90Q28.42 43.99 30.56 43.52Z"/>
+        <path data-p="s" d="M55.69 37.99L64.64 36.02Q66.79 35.55 67.88 37.46L86.62 70.44Q87.70 72.36 85.51 72.50L68.29 73.59Q66.10 73.73 65.24 71.70L63.95 68.64Q63.09 66.62 60.90 66.78L52.14 67.41Q49.94 67.57 50.21 65.39L53.27 40.65Q53.54 38.46 55.69 37.99Z"/>
+        <path data-p="c" d="M13.68 73.62L25.85 72.74Q28.05 72.58 27.77 74.76L25.57 91.82Q25.29 94.00 23.09 94.00L1.00 94.00Q0.00 94.00 0.49 93.13L10.40 75.69Q11.49 73.78 13.68 73.62Z"/>
+        <path data-p="a" d="M33.70 72.16L58.71 70.34Q60.91 70.18 61.76 72.21L63.05 75.25Q63.90 77.27 66.10 77.13L87.37 75.78Q89.57 75.64 90.66 77.56L99.51 93.13Q100.00 94.00 99.00 94.00L30.91 94.00Q28.71 94.00 29.00 91.82L31.23 74.51Q31.51 72.32 33.70 72.16Z"/>
+      </svg>
+      <div class="disca__text reveal">
+        <p class="lead">Fundé <strong>DISCA</strong>, mi empresa de software. Hacemos sistemas, apps y automatizaciones a la medida de cada negocio.</p>
+        <ul class="disca__list">
+          <li data-p="d"><b>D</b><span>Datos</span><small>paneles y reportes para decidir con números</small></li>
+          <li data-p="i"><b>I</b><span>Ingeniería</span><small>apps web y móviles a medida</small></li>
+          <li data-p="s"><b>S</b><span>Software e IA</span><small>automatización y asistentes</small></li>
+          <li data-p="c"><b>C</b><span>Ciberseguridad</span><small>desarrollo seguro desde el diseño</small></li>
+          <li data-p="a"><b>A</b><span>Arquitectura</span><small>la base que sostiene todo</small></li>
+        </ul>
+        <div class="disca__cta">
+          <a class="btn magnet" href="https://disca-web.vercel.app" target="_blank" rel="noopener">Probar las 18 demos ↗</a>
+          <a class="btn btn--ghost magnet" href="https://medium.com/@fabricioricapa/por-qu%C3%A9-fund%C3%A9-disca-una-empresa-de-software-hecha-desde-per%C3%BA-36aa3724e37a" target="_blank" rel="noopener">Por qué la fundé ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PROYECTOS -->
+  <section class="section" id="proyectos">
+    <header class="section__head reveal">
+      <span class="section__num mono">04</span>
       <h2 data-scramble>Proyectos</h2>
     </header>
     <div class="filters mono reveal" id="filters">
@@ -175,12 +212,18 @@
     </div>
     <div class="projects" id="projects"></div>
     <p class="more reveal">Además: <span>EducaPro</span> y <span>CiberBook</span>.</p>
+    <div class="arts" id="articulos">
+      <h3 class="arts__h reveal">Lo que <em class="serif">escribo</em> <small class="mono">en Medium</small></h3>
+      <a class="art reveal" href="https://medium.com/@fabricioricapa/por-qu%C3%A9-fund%C3%A9-disca-una-empresa-de-software-hecha-desde-per%C3%BA-36aa3724e37a" target="_blank" rel="noopener"><small class="mono">dic 2026</small><b>Por qué fundé DISCA</b><span>Qué hacemos, cómo trabajamos y los proyectos que nos trajeron hasta aquí.</span><i>↗</i></a>
+      <a class="art reveal" href="https://medium.com/@fabricioricapa/silfy-c%C3%B3mo-un-equipo-de-estudiantes-llev%C3%B3-el-turismo-de-san-ignacio-al-celular-905dfe4a2c93" target="_blank" rel="noopener"><small class="mono">dic 2026</small><b>SILFY: del aula a Google Play</b><span>Cómo un equipo de estudiantes llevó el turismo al celular.</span><i>↗</i></a>
+      <a class="art reveal" href="https://medium.com/@fabricioricapa/gu%C3%ADa-universitaria-cachimbo-utec-f5c57ca4a5b4" target="_blank" rel="noopener"><small class="mono">mar 2026</small><b>Guía universitaria Cachimbo UTEC</b><span>Lo que me hubiera gustado saber antes de mi primer ciclo.</span><i>↗</i></a>
+    </div>
   </section>
 
-  <!-- 04 LAB -->
+  <!-- 05 LAB -->
   <section class="section section--dark" id="lab">
     <header class="section__head reveal">
-      <span class="section__num mono">04</span>
+      <span class="section__num mono">05</span>
       <h2 data-scramble>Lab de seguridad</h2>
     </header>
     <div class="lab">
@@ -210,13 +253,15 @@
     </div>
   </section>
 
-  <!-- 05 RUTA -->
+  <!-- 06 RUTA -->
   <section class="section" id="ruta">
     <header class="section__head reveal">
-      <span class="section__num mono">05</span>
+      <span class="section__num mono">06</span>
       <h2 data-scramble>Ruta</h2>
     </header>
     <ol class="timeline" id="timeline">
+      <li class="reveal"><span class="mono">2026</span><h3>Fundador · DISCA</h3><p>Empresa de software a medida, con 18 sistemas que se pueden probar en línea.</p></li>
+      <li class="reveal"><span class="mono">2026</span><h3>1er lugar · Hackathon Smart City</h3><p>Desafío Energía, con LumiAlerta: detecta en minutos las fallas del alumbrado público.</p></li>
       <li class="reveal"><span class="mono">2026</span><h3>1er lugar · IBM Quantum Hackathon</h3><p>Track Algoritmos y Aplicaciones, con Q-Niño y el equipo Quantum Action.</p></li>
       <li class="reveal"><span class="mono">2026</span><h3>Semifinalista · Disruptón</h3><p>CycloDrone: dron con rotores cicloidales para inspección en minería subterránea.</p></li>
       <li class="reveal"><span class="mono">2026</span><h3>Seleccionado · Demo Mode UTEC</h3><p>AgroLink, con una demo web de realidad aumentada.</p></li>
@@ -225,10 +270,10 @@
     </ol>
   </section>
 
-  <!-- 06 CONTACTO -->
+  <!-- 07 CONTACTO -->
   <section class="section contact" id="contacto">
     <header class="section__head reveal">
-      <span class="section__num mono">06</span>
+      <span class="section__num mono">07</span>
       <h2 data-scramble>Contacto</h2>
     </header>
     <p class="contact__big reveal">¿Tienes un proyecto, <em class="serif">una idea</em> o un hackathon?<br><span>Hablemos.</span></p>
@@ -236,6 +281,7 @@
       <a class="magnet" href="https://www.linkedin.com/in/fabricio-ricapa/" target="_blank" rel="noopener"><small class="mono">01</small>LinkedIn<i>↗</i></a>
       <a class="magnet" href="https://github.com/FabricioRCP" target="_blank" rel="noopener"><small class="mono">02</small>GitHub<i>↗</i></a>
       <a class="magnet" href="https://www.instagram.com/fabricio_rcp/" target="_blank" rel="noopener"><small class="mono">03</small>Instagram<i>↗</i></a>
+      <a class="magnet" href="https://medium.com/@fabricioricapa" target="_blank" rel="noopener"><small class="mono">04</small>Medium<i>↗</i></a>
     </div>
   </section>
 
@@ -247,6 +293,6 @@
   <a href="#top">volver arriba ↑</a>
 </footer>
 
-<script src="main.js?v=6"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>

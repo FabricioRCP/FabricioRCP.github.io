@@ -62,12 +62,13 @@ boot();
 (function brain() {
   const c = $('#net'), ctx = c.getContext('2d');
   const CL = [ // clusters: color + etiquetas
-    { col: '#c4ff3a', tags: ['Kali Linux', 'Nmap', 'Metasploit', 'Wireshark', 'OSINT'] },
+    { col: '#c4ff3a', tags: ['Kali Linux', 'Nmap', 'Metasploit', 'Wireshark', 'OSINT', 'Forense RAM', 'CSH'] },
     { col: '#9b7bff', tags: ['Qiskit', 'Grover', 'Q-Niño'] },
     { col: '#38e1ff', tags: ['Flutter', 'Firebase', 'SILFY'] },
-    { col: '#ff8a3d', tags: ['ESP32', 'TinyML', 'CycloDrone'] },
+    { col: '#ff8a3d', tags: ['ESP32', 'TinyML', 'CycloDrone', 'LumiAlerta'] },
     { col: '#ff4fa3', tags: ['three.js', 'Supabase', 'Cachimbo'] },
     { col: '#ffd23f', tags: ['Python', 'C++', 'MATLAB'] },
+    { col: '#4d8dff', tags: ['DISCA', 'IA', 'Amauta'] },
   ];
   // sprites de brillo pre-renderizados (rápido)
   const sprite = col => {
@@ -298,31 +299,50 @@ $$('.stat').forEach(s => s.addEventListener('pointermove', e => {
 const PROJECTS = [
   { t: 'SILFY', h: 82, f: ['mobile'], flag: 'Google Play · adquirida',
     d: 'App de turismo sostenible para San Ignacio, Cajamarca. Publicada en Google Play y adquirida por una entidad pública: hoy le transfiero el código, el proyecto de Firebase y la app.',
-    s: ['Flutter', 'Firebase', 'Android'] },
+    s: ['Flutter', 'Firebase', 'Android'],
+    l: { 'Google Play': 'https://play.google.com/store/apps/details?id=video.mondragon.app_san_ignacio', Artículo: 'https://medium.com/@fabricioricapa/silfy-c%C3%B3mo-un-equipo-de-estudiantes-llev%C3%B3-el-turismo-de-san-ignacio-al-celular-905dfe4a2c93', Código: 'https://github.com/FabricioRCP/SILFY---APP-SAN-IGNACIO' } },
   { t: 'Q-Niño', h: 255, f: ['hack', 'code'], flag: '🏆 1er lugar IBM',
-    d: 'Grover Adaptive Search con Qiskit para estudiar el Fenómeno de El Niño. IBM Quantum Hackathon 2026.',
-    s: ['Qiskit', 'Python', 'GAS'] },
+    d: 'Grover Adaptive Search con Qiskit para asignar brigadas de emergencia ante El Niño. IBM Quantum Hackathon 2026.',
+    s: ['Qiskit', 'Python', 'GAS'],
+    l: { Demo: 'https://q-nino.vercel.app', Diapositivas: 'https://q-nino.vercel.app/slides', Código: 'https://github.com/FabricioRCP/q-nino-ibm-quantum-hackathon' } },
   { t: 'Cachimbo UTEC', h: 190, f: ['web'], flag: 'web',
     d: 'La web para estudiantes de UTEC: calculadora de notas, armador de horarios, trámites, sílabos, comunidad y un campus 3D navegable.',
-    s: ['three.js', 'Supabase', 'JS'] },
+    s: ['three.js', 'Supabase', 'JS'],
+    l: { Web: 'https://cachimbo-utec.vercel.app', Artículo: 'https://medium.com/@fabricioricapa/gu%C3%ADa-universitaria-cachimbo-utec-f5c57ca4a5b4' } },
+  { t: 'LumiAlerta', h: 48, f: ['hardware', 'hack', 'web'], flag: '🏆 1er lugar Smart City',
+    d: 'Detecta en minutos los postes de luz que fallan, con IoT e IA. 1er lugar del Desafío Energía en la Hackathon Smart City 2026.',
+    s: ['IoT', 'IA', 'Sensores'],
+    l: { Demo: 'https://lumialerta-web.vercel.app', Presentación: 'https://lumialerta-web.vercel.app/presentacion/', Código: 'https://github.com/FabricioRCP/lumialerta-web' } },
+  { t: 'Amauta', h: 285, f: ['hack', 'web'], flag: 'DevFest 2026',
+    d: 'IA que prepara exámenes para docentes rurales. Hecha en la hackathon DevFest 2026.',
+    s: ['IA', 'Educación', 'Web'],
+    l: { App: 'https://web-oz32ofscr-larpers404.vercel.app/', Presentación: 'https://amauta-ppt.vercel.app/', Código: 'https://github.com/FabricioRCP/AmautaAI' } },
   { t: 'CraftIA', h: 30, f: ['hack', 'web'], flag: 'UTEC Ventures',
     d: 'Nació en el Hackathon Innova Vivienda y pivoteó hasta ser una plataforma que conecta constructoras con maestros de obra verificados.',
-    s: ['Startup', 'IA', 'Web'] },
+    s: ['Startup', 'IA', 'Web'],
+    l: { Código: 'https://github.com/FabricioRCP/CraftIA---HACKATON-UTEC-VENTURES' } },
+  { t: 'Guardián de Aves', h: 160, f: ['hardware'], flag: '🏆 mejor de la sección',
+    d: 'Comedero inteligente con ESP32-CAM, TinyML y Flask que reconoce aves. Mejor proyecto de la sección en Proyectos Interdisciplinarios II.',
+    s: ['ESP32-CAM', 'TinyML', 'Flask'],
+    l: { Código: 'https://github.com/FabricioRCP/guardian-aves' } },
   { t: 'AgroLink', h: 120, f: ['web'], flag: 'Demo Mode 2026',
     d: 'Seleccionado para Demo Mode 2026 de UTEC, con una demo web de realidad aumentada.',
     s: ['WebAR', 'Web'] },
   { t: 'CycloDrone', h: 15, f: ['hardware', 'hack'], flag: 'semifinal Disruptón',
     d: 'Dron con rotores cicloidales para inspección de seguridad en minería subterránea. Semifinalista de la Disruptón 2026.',
     s: ['Hardware', 'Diseño', 'Minería'] },
-  { t: 'Guardián Colibrí', h: 160, f: ['hardware'], flag: 'IoT · TinyML',
-    d: 'Comedero inteligente con ESP32-CAM, TinyML y Flask que reconoce aves. Proyecto de un equipo de 6 en Proyectos Interdisciplinarios II.',
-    s: ['ESP32-CAM', 'TinyML', 'Flask'] },
-  { t: 'LumiAlerta', h: 48, f: ['hardware', 'hack'], flag: 'Smart City',
-    d: 'Monitoreo de alumbrado público con IoT e IA, construido para un hackathon Smart City.',
-    s: ['IoT', 'IA', 'Sensores'] },
+  { t: 'AcrediAI', h: 225, f: ['hack', 'web'], flag: 'prototipo',
+    d: 'Prototipo de hackathon de junio de 2026.',
+    s: ['IA', 'Web'],
+    l: { Web: 'https://fabriciorcp.github.io/ACREDIAI/', Código: 'https://github.com/FabricioRCP/ACREDIAI' } },
+  { t: 'Navidedica', h: 350, f: ['web'], flag: 'web',
+    d: 'Sorpresas navideñas personalizadas para enviar por WhatsApp.',
+    s: ['Web', 'JS'],
+    l: { Web: 'https://navidad-dedicatorias.vercel.app', Código: 'https://github.com/FabricioRCP/navidad-dedicatorias' } },
   { t: 'Red de Transporte', h: 210, f: ['code'], flag: 'C++',
-    d: 'Sistema de gestión de transporte público integrado en C++ para Programación II.',
-    s: ['C++', 'POO', 'Grafos'] },
+    d: 'Sistema de gestión de transporte público integrado en C++, hecho en grupo para Programación II.',
+    s: ['C++', 'POO', 'Grafos'],
+    l: { Web: 'https://red-integrada-lab18.vercel.app', Código: 'https://github.com/FabricioRCP/programacion-ii-utec-red-integrada' } },
   { t: 'Desatasca el Auto', h: 0, f: ['code'], flag: 'Python',
     d: 'Puzzle tipo Rush Hour en Python, hecho en grupo para Programación I.',
     s: ['Python', 'Juego'] },
@@ -333,7 +353,7 @@ grid.innerHTML = PROJECTS.map((p, i) => `
   <article class="row reveal" data-i="${i}" data-f="${p.f.join(' ')}">
     <span class="row__n mono">${String(i + 1).padStart(2, '0')}</span>
     <h3 class="row__t">${p.t}</h3>
-    <p class="row__d">${p.d}</p>
+    <div class="row__d"><p>${p.d}</p>${p.l ? `<p class="row__l mono">${Object.entries(p.l).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${n} de ${p.t}">${n} ↗</a>`).join('')}</p>` : ''}</div>
     <div class="row__meta mono"><span class="row__flag">${p.flag}</span><span>${p.s.join(' · ')}</span></div>
   </article>`).join('');
 // por JS y no con un atributo style: la CSP bloquea los estilos en línea
@@ -344,6 +364,12 @@ $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $$('#filters button').forEach(x => x.classList.toggle('is-on', x === b));
   $$('.row').forEach(c => c.classList.toggle('is-hidden', b.dataset.f !== 'all' && !c.dataset.f.split(' ').includes(b.dataset.f)));
+});
+
+/* DISCA: cada piedra del logo se enciende con su disciplina */
+$('#discaGrid').addEventListener('pointerover', e => {
+  const k = e.target.closest('[data-p]')?.dataset.p;
+  $$('#discaGrid [data-p]').forEach(x => x.classList.toggle('is-on', x.dataset.p === k));
 });
 
 /* vista previa flotante que sigue al cursor (solo desktop) */
@@ -413,6 +439,7 @@ if (fine) {
   <span class="c">skills</span>      lo que sé (y lo que estoy aprendiendo)
   <span class="c">projects</span>    lista de proyectos
   <span class="c">nmap</span>        escanear a fabricio
+  <span class="c">disca</span>       mi empresa
   <span class="c">quantum</span>     el hackathon de IBM
   <span class="c">hack</span>        ...
   <span class="c">social</span>      redes
@@ -448,7 +475,11 @@ proyecto: Q-Niño · Grover Adaptive Search sobre El Niño
 <span class="d">// sube a la sección 02 y corre Grover tú mismo</span>`,
     social: () => `linkedin   <a class="c" href="https://www.linkedin.com/in/fabricio-ricapa/" target="_blank" rel="noopener">/in/fabricio-ricapa</a>
 github     <a class="c" href="https://github.com/FabricioRCP" target="_blank" rel="noopener">FabricioRCP</a>
-instagram  <a class="c" href="https://www.instagram.com/fabricio_rcp/" target="_blank" rel="noopener">@fabricio_rcp</a>`,
+instagram  <a class="c" href="https://www.instagram.com/fabricio_rcp/" target="_blank" rel="noopener">@fabricio_rcp</a>
+medium     <a class="c" href="https://medium.com/@fabricioricapa" target="_blank" rel="noopener">@fabricioricapa</a>`,
+    disca: () => `<span class="p">DISCA</span> · Datos, Ingeniería, Software, Ciberseguridad y Arquitectura
+fundador: <span class="w">Fabricio Ricapa</span> · 18 demos en línea
+<a class="c" href="https://disca-web.vercel.app" target="_blank" rel="noopener">disca-web.vercel.app</a>`,
     sudo: () => `<span class="e">[sudo] fabricio no está en el archivo sudoers. Este incidente será reportado.</span>`,
     ls: () => `<span class="p">proyectos/</span>  <span class="p">ctf/</span>  <span class="p">qiskit/</span>  lema.txt  cv.pdf  .secretos`,
     'cat lema.txt': () => `Autodidacta: si no lo sé, lo aprendo.`,

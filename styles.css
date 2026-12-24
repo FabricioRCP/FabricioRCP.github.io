@@ -147,6 +147,49 @@ p+p{margin-top:14px}
 .btn--sm{padding:8px 14px;font-size:.8rem}
 .btn--ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 
+/* disca: colores de su propia marca */
+.disca{--azul:#1769e0;--celeste:#8bb4f0;background:radial-gradient(circle at 25% 60%,rgba(23,105,224,.35),transparent 55%),linear-gradient(rgba(139,180,240,.06) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(139,180,240,.06) 1px,transparent 1px) 0 0/56px 56px,#0b1a33}
+.disca .section__head{border-color:rgba(139,180,240,.2)}
+.disca .section__num{color:var(--celeste)}
+.disca .badge{color:var(--celeste);border-color:var(--celeste)}
+.disca__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,7vw,110px);align-items:center}
+.disca__mark{width:100%;max-width:460px;justify-self:center;overflow:visible;opacity:1;transform:none}
+.disca__mark path{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;transform:translateY(-55px) rotate(-14deg);transition:transform .9s cubic-bezier(.3,1.35,.5,1),opacity .35s,fill .3s}
+.disca__mark.is-in path{opacity:1;transform:none}
+/* encajan de abajo hacia arriba, como un muro */
+.disca__mark path[data-p=c]{transition-delay:.1s,.1s,0s}
+.disca__mark path[data-p=a]{transition-delay:.28s,.28s,0s}
+.disca__mark path[data-p=i]{transition-delay:.46s,.46s,0s}
+.disca__mark path[data-p=s]{transition-delay:.64s,.64s,0s}
+.disca__mark path[data-p=d]{transition-delay:.9s,.9s,0s;fill:var(--celeste)}
+.disca__mark:has(.is-on) path{fill:rgba(255,255,255,.28)}
+.disca__mark path.is-on.is-on{fill:var(--celeste)}
+.disca__list{list-style:none;margin:28px 0 32px;border-top:1px solid rgba(139,180,240,.2)}
+.disca__list li{display:grid;grid-template-columns:34px minmax(130px,.8fr) 1.2fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(139,180,240,.2);transition:padding .35s cubic-bezier(.16,1,.3,1)}
+.disca__list b{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;color:var(--celeste);transition:background .3s,color .3s}
+.disca__list span{font-weight:500;color:#fff}
+.disca__list small{color:#c9d6e8;font-size:.85rem}
+.disca__list li.is-on{padding-left:10px}
+.disca__list li.is-on b{background:var(--celeste);color:#0b1a33}
+.disca__cta{display:flex;flex-wrap:wrap;gap:12px}
+.disca .btn{background:var(--azul);color:#fff}
+.disca .btn:hover{box-shadow:0 0 30px rgba(23,105,224,.6)}
+.disca .btn--ghost{background:transparent;border-color:rgba(139,180,240,.45)}
+
+/* artículos */
+.arts{margin-top:clamp(64px,9vw,120px)}
+.arts__h{font-size:clamp(1.9rem,4vw,3.2rem);letter-spacing:-.035em;line-height:1;margin-bottom:28px}
+.arts__h small{font-size:.75rem;letter-spacing:0;color:var(--muted);margin-left:8px}
+.art{display:grid;grid-template-columns:90px 1.1fr 1.3fr 24px;gap:8px 28px;align-items:center;padding:24px 12px;border-top:1px solid var(--line)}
+.art:last-child{border-bottom:1px solid var(--line)}
+.art small{color:var(--muted);font-size:.7rem}
+.art b{font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.2;letter-spacing:-.02em;font-weight:500}
+.art span{color:#a9a9a4;font-size:.92rem}
+.art b,.art i{transition:color .3s,transform .3s}
+.art i{font-style:normal}
+.art:hover b,.art:hover i{color:var(--acc)}
+.art:hover i{transform:rotate(45deg)}
+
 /* projects */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
 .filters button{font-size:.75rem;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);transition:all .2s}
@@ -165,6 +208,9 @@ p+p{margin-top:14px}
 .row__t{font-size:clamp(1.7rem,3.4vw,3rem);letter-spacing:-.035em;line-height:1;font-weight:700;transition:color .3s}
 .row:hover .row__t{color:hsl(var(--h),95%,72%)}
 .row__d{color:#a9a9a4;font-size:.92rem;line-height:1.5;margin:0}
+.row__l{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.74rem;margin-top:10px}
+.row__l a{color:hsl(var(--h),90%,72%);padding:5px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.row__l a:hover{border-color:currentColor}
 .row__meta{display:grid;gap:8px;justify-items:end;text-align:right;font-size:.68rem;color:var(--muted)}
 .row__flag{color:hsl(var(--h),90%,65%);border:1px solid currentColor;padding:4px 10px;border-radius:99px;white-space:nowrap}
 .preview{position:fixed;left:0;top:0;z-index:60;width:260px;height:200px;border-radius:14px;pointer-events:none;overflow:hidden;opacity:0;scale:.6;transition:opacity .3s,scale .4s cubic-bezier(.16,1,.3,1);
@@ -211,7 +257,7 @@ p+p{margin-top:14px}
 /* contact */
 .contact__big{font-size:clamp(2.4rem,6.5vw,6rem);line-height:.95;letter-spacing:-.045em;font-weight:700}
 .contact__big span{color:var(--acc)}
-.contact__links{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(40px,7vw,90px)}
+.contact__links{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(40px,7vw,90px)}
 .contact__links a{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:99px;padding:22px 28px;font-size:clamp(1.1rem,2vw,1.5rem);transition:background .3s,color .3s,border-color .3s}
 .contact__links a small{font-size:.65rem;color:var(--muted)}
 .contact__links a i{font-style:normal;transition:transform .3s}
@@ -229,7 +275,12 @@ p+p{margin-top:14px}
   .nav__links.is-open{clip-path:circle(150% at calc(100% - 40px) 36px)}
   .nav__links a{font-size:2.6rem;color:#fff;font-weight:700;letter-spacing:-.03em}
   .nav__links a i{font-size:.8rem}
-  .perfil,.qnino,.lab{grid-template-columns:1fr}
+  .perfil,.qnino,.lab,.disca__grid{grid-template-columns:1fr}
+  .disca__mark{max-width:270px}
+  .art{grid-template-columns:1fr 24px;padding:22px 4px}
+  .art small,.art span{grid-column:1}
+  .art i{grid-column:2;grid-row:1/4}
+  .row__l a{padding:10px 0}
   .row{grid-template-columns:40px 1fr;gap:6px 14px;padding:24px 4px}
   .row:hover{padding-left:14px}
   .row__d,.row__meta{grid-column:2}
@@ -254,9 +305,12 @@ p+p{margin-top:14px}
   .hero__title{font-size:clamp(2.8rem,14vw,4rem)}
   .section__head h2{font-size:clamp(2.4rem,12vw,3.4rem)}
   .lead{font-size:1.15rem}
+  .disca__list li{grid-template-columns:34px 1fr;gap:0 12px}
+  .disca__list b{grid-row:1/3}
   .contact__links a{padding:18px 22px}
 }
 @media (prefers-reduced-motion:reduce){
   .grain{animation:none}
   html{scroll-behavior:auto}
+  .disca__mark path{transform:none;transition:none}
 }
