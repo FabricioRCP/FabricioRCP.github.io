@@ -223,7 +223,7 @@ boot();
     ['1er lugar', 'IBM Quantum Hackathon 2026'],
     ['1er lugar', 'Hackathon Smart City 2026'],
     ['Fundador', 'DISCA, empresa de software'],
-    ['App adquirida', 'SILFY, en Google Play'],
+    ['App adquirida', 'SILFY, 2025'],
     ['2do puesto', 'Demo Mode UTEC 2026'],
     ['Mejor de la sección', 'Proyectos Interdisciplinarios II'],
     ['Semifinalista', 'Disruptón 2026'],
@@ -324,7 +324,7 @@ $$('.stat').forEach(s => s.addEventListener('pointermove', e => {
 /* ---------- PROJECTS ---------- */
 const PROJECTS = [
   { t: 'SILFY', h: 82, f: ['mobile'], flag: 'Google Play · adquirida',
-    d: 'App de turismo sostenible para San Ignacio, Cajamarca. Publicada en Google Play y adquirida por una entidad pública: hoy le transfiero el código, el proyecto de Firebase y la app.',
+    d: 'App de turismo sostenible para San Ignacio, Cajamarca. Publicada en Google Play y adquirida en 2025 por una entidad pública: hoy le transfiero el código, el proyecto de Firebase y la app.',
     s: ['Flutter', 'Firebase', 'Android'],
     l: { 'Google Play': 'https://play.google.com/store/apps/details?id=video.mondragon.app_san_ignacio', Artículo: 'https://medium.com/@fabricioricapa/silfy-c%C3%B3mo-un-equipo-de-estudiantes-llev%C3%B3-el-turismo-de-san-ignacio-al-celular-905dfe4a2c93', Código: 'https://github.com/FabricioRCP/SILFY---APP-SAN-IGNACIO' } },
   { t: 'Q-Niño', h: 255, f: ['hack', 'code'], flag: '🏆 1er lugar IBM',
