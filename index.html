@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- CSP: solo corre el JS propio. GitHub Pages no permite cabeceras, por eso va en meta. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabricio Ricapa | Portafolio: Ciberseguridad, Flutter y Cuántica</title>
 <meta name="description" content="Portafolio de Fabricio Ricapa (Utechie): estudiante de Ciberseguridad en UTEC, Flutter developer y ganador del IBM Quantum Hackathon 2026.">
@@ -244,6 +247,6 @@
   <a href="#top">volver arriba ↑</a>
 </footer>
 
-<script src="main.js?v=5"></script>
+<script src="main.js?v=6"></script>
 </body>
 </html>

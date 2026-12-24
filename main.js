@@ -330,12 +330,14 @@ const PROJECTS = [
 const grid = $('#projects');
 const initials = t => t.split(/[\s-]+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 grid.innerHTML = PROJECTS.map((p, i) => `
-  <article class="row reveal" style="--h:${p.h}" data-i="${i}" data-f="${p.f.join(' ')}">
+  <article class="row reveal" data-i="${i}" data-f="${p.f.join(' ')}">
     <span class="row__n mono">${String(i + 1).padStart(2, '0')}</span>
     <h3 class="row__t">${p.t}</h3>
     <p class="row__d">${p.d}</p>
     <div class="row__meta mono"><span class="row__flag">${p.flag}</span><span>${p.s.join(' · ')}</span></div>
   </article>`).join('');
+// por JS y no con un atributo style: la CSP bloquea los estilos en línea
+$$('.row', grid).forEach((el, i) => el.style.setProperty('--h', PROJECTS[i].h));
 observeReveals();
 
 $('#filters').addEventListener('click', e => {
@@ -467,7 +469,8 @@ instagram  <a class="c" href="https://www.instagram.com/fabricio_rcp/" target="_
     hist.push(raw); hi = hist.length;
     if (cmd === 'clear') { body.innerHTML = ''; return; }
     if (cmd === 'hack') return hack();
-    const fn = CMDS[cmd] || (cmd.startsWith('sudo') && CMDS.sudo);
+    // hasOwn: sin esto, escribir "__proto__" o "constructor" rompe la terminal
+    const fn = (Object.hasOwn(CMDS, cmd) && CMDS[cmd]) || (cmd.startsWith('sudo') && CMDS.sudo);
     print(fn ? fn() : `<span class="e">bash: ${esc(cmd)}: comando no encontrado.</span> <span class="d">prueba</span> <span class="c">help</span>`);
   }
   print(`<span class="d">Kali GNU/Linux Rolling · último login: hoy desde UTEC</span>\n<span class="w">Bienvenido.</span> Escribe <span class="c">help</span> para empezar.\n`);
